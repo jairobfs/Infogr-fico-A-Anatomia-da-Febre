@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infográfico: A Anatomia da Febre</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Energetic & Playful -->
+    <!-- Application Structure Plan: The infographic follows a linear narrative that mirrors the biological process of fever. It starts with the trigger (Hook & Pyrogens), moves to the internal reaction (Cascade), shows the central processing (Thermostat), details the physical manifestation (Phases), and concludes with the outcomes (Verdict). This storytelling approach makes a complex topic accessible. Each section is a self-contained card, creating a clean, step-by-step flow for the user as they scroll. -->
+    <!-- Visualization & Content Choices: 
+        - Hook: Data Point -> Normal Body Temp. Goal -> Inform. Chosen Visualization -> Single Big Number. Justification/Library/Method -> Immediately grounds the user with a familiar metric using styled HTML.
+        - Pyrogens: Data Point -> Types of triggers. Goal -> Organize. Chosen Visualization -> Two-column layout with pictographs. Justification/Library/Method -> Clearly separates and defines the two core trigger types using HTML/Tailwind and simple Unicode characters for visual cues.
+        - Cascade: Data Point -> Inflammatory pathway. Goal -> Organize (Process). Chosen Visualization -> Flow Chart. Justification/Library/Method -> Visualizes the sequence of events which is crucial for understanding the process. Implemented with structured HTML/Tailwind to avoid prohibited libraries.
+        - Thermostat: Data Point -> Hypothalamus set-point change. Goal -> Inform/Compare. Chosen Visualization -> Donut Chart. Justification/Library/Method -> Effectively shows a part-to-whole relationship, representing the new elevated temperature within the body's overall thermal state using Chart.js.
+        - Phases: Data Point -> Clinical stages over time. Goal -> Change. Chosen Visualization -> Line Chart. Justification/Library/Method -> The best way to show a trend over time, clearly mapping the temperature curve to the clinical phases using Chart.js.
+        - Verdict: Data Point -> Pros and cons of fever. Goal -> Compare. Chosen Visualization -> Two separate Bar Charts. Justification/Library/Method -> Allows for a direct, side-by-side comparison of the positive and negative impacts, making the duality of fever clear using Chart.js. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F7FAFC;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            max-width: 500px;
+            margin: 1.5rem auto 0;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 320px;
+            }
+        }
+        .flowchart-step {
+            position: relative;
+            padding: 1rem;
+            background-color: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+        .flowchart-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 3rem;
+            font-size: 1.5rem;
+            color: #4A5568;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900">A Anatomia da Febre</h1>
+            <p class="mt-4 text-lg md:text-xl text-gray-600">Um mergulho visual no mecanismo de defesa que eleva a temperatura do seu corpo.</p>
+        </header>
+
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8 mb-10">
+            <h2 class="text-2xl font-bold text-center text-[#FF6B6B] mb-4">O Ponto de Partida</h2>
+            <p class="text-center text-gray-600 mb-6">O corpo humano opera em um delicado equilíbrio. A febre começa quando esse equilíbrio é ameaçado.</p>
+            <div class="bg-[#45B7D1] text-white rounded-lg p-6 text-center">
+                <p class="text-lg opacity-90">Temperatura Corporal Normal</p>
+                <p class="text-6xl font-bold">37°C</p>
+                <p class="text-sm opacity-80 mt-2">O ponto de ajuste padrão do nosso termostato interno.</p>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8 mb-10">
+            <h2 class="text-2xl font-bold text-center text-[#FF6B6B] mb-6">1. O Alarme Soa: Pirógenos</h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-8">A febre é desencadeada por substâncias chamadas pirógenos. Eles sinalizam ao corpo que há uma ameaça que precisa ser combatida.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="border border-gray-200 rounded-lg p-6 text-center">
+                    <span class="text-5xl mb-4 block">🦠</span>
+                    <h3 class="text-xl font-semibold mb-2">Pirógenos Exógenos</h3>
+                    <p class="text-gray-600">Vêm de fora do corpo. São tipicamente micro-organismos como bactérias e vírus ou as toxinas que eles produzem.</p>
+                </div>
+                <div class="border border-gray-200 rounded-lg p-6 text-center">
+                    <span class="text-5xl mb-4 block">🧬</span>
+                    <h3 class="text-xl font-semibold mb-2">Pirógenos Endógenos</h3>
+                    <p class="text-gray-600">São produzidos pelo próprio corpo em resposta à ameaça. São as citocinas (IL-1, IL-6, TNF-α), os mensageiros do sistema imune.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8 mb-10">
+            <h2 class="text-2xl font-bold text-center text-[#FF6B6B] mb-8">2. A Reação em Cadeia</h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-8">A detecção de pirógenos inicia uma cascata de eventos bioquímicos que leva a mensagem da infecção até o cérebro.</p>
+            <div class="flex flex-col items-center space-y-0">
+                <div class="flowchart-step w-full md:w-3/4">
+                    <h3 class="font-bold text-lg">Reconhecimento</h3>
+                    <p class="text-sm text-gray-600">Células de defesa, como macrófagos, encontram o pirógeno exógeno.</p>
+                </div>
+                <div class="flowchart-arrow">↓</div>
+                <div class="flowchart-step w-full md:w-3/4">
+                    <h3 class="font-bold text-lg">Liberação de Citocinas</h3>
+                    <p class="text-sm text-gray-600">As células imunes liberam pirógenos endógenos (citocinas) na corrente sanguínea.</p>
+                </div>
+                <div class="flowchart-arrow">↓</div>
+                <div class="flowchart-step w-full md:w-3/4">
+                    <h3 class="font-bold text-lg">Ativação Cerebral</h3>
+                    <p class="text-sm text-gray-600">As citocinas estimulam a produção da enzima COX-2 no hipotálamo.</p>
+                </div>
+                <div class="flowchart-arrow">↓</div>
+                <div class="flowchart-step w-full md:w-3/4 bg-[#FED766]/20 border-[#FED766]">
+                    <h3 class="font-bold text-lg">Produção de PGE2</h3>
+                    <p class="text-sm text-gray-600">A COX-2 produz Prostaglandina E2 (PGE2), a molécula-chave que efetivamente ajusta o termostato do corpo.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8 mb-10">
+            <h2 class="text-2xl font-bold text-center text-[#FF6B6B] mb-2">3. Reprogramando o Termostato</h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto">A PGE2 atua no hipotálamo, o centro de controle de temperatura do cérebro, elevando o "ponto de ajuste" térmico. O corpo passa a trabalhar para atingir uma nova, e mais alta, temperatura normal.</p>
+            <div class="chart-container">
+                <canvas id="thermostatChart"></canvas>
+            </div>
+             <p class="text-center text-sm text-gray-500 mt-2">O corpo agora considera a temperatura elevada como o novo normal a ser mantido.</p>
+        </section>
+
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8 mb-10">
+            <h2 class="text-2xl font-bold text-center text-[#FF6B6B] mb-2">4. A Batalha do Corpo: As 3 Fases da Febre</h2>
+             <p class="text-center text-gray-600 max-w-2xl mx-auto">Para atingir e depois abandonar a nova temperatura, o corpo passa por fases distintas com sintomas claros.</p>
+            <div class="chart-container h-80 md:h-96">
+                <canvas id="feverPhasesChart"></canvas>
+            </div>
+            <p class="text-center text-sm text-gray-500 mt-2">A curva de temperatura mostra a subida, a manutenção e a queda da febre ao longo do tempo.</p>
+        </section>
+        
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8">
+            <h2 class="text-2xl font-bold text-center text-[#FF6B6B] mb-8">5. O Veredito: Herói ou Vilão?</h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-8">A febre é uma estratégia de defesa poderosa, mas que vem com custos e riscos para o organismo.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold text-center text-[#4ECDC4] mb-4">Benefícios (O Lado Herói)</h3>
+                    <div class="chart-container h-80">
+                        <canvas id="benefitsChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm text-gray-500 mt-2">A febre cria um ambiente hostil para patógenos e otimiza a resposta imune.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold text-center text-[#FF6B6B] mb-4">Riscos (O Lado Vilão)</h3>
+                    <div class="chart-container h-80">
+                        <canvas id="risksChart"></canvas>
+                    </div>
+                     <p class="text-center text-sm text-gray-500 mt-2">Exige alto custo metabólico e, em extremos, pode ser perigosa.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    
+    <footer class="text-center py-6">
+        <p class="text-sm text-gray-500">Infográfico criado para fins educacionais.</p>
+    </footer>
+
+    <script>
+        const tooltipCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            } else {
+                              return label;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        const wrapLabel = (label) => {
+            const maxLength = 16;
+            if (label.length <= maxLength) return label;
+            
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+
+            words.forEach(word => {
+                if ((currentLine + word).length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        };
+
+        const thermostatCtx = document.getElementById('thermostatChart').getContext('2d');
+        new Chart(thermostatCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Temperatura Normal (37°C)', 'Aumento Febril (+2°C)'],
+                datasets: [{
+                    label: 'Ponto de Ajuste',
+                    data: [37, 2],
+                    backgroundColor: ['#45B7D1', '#FF6B6B'],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 4,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    tooltip: tooltipCallback.plugins.tooltip
+                },
+                cutout: '70%'
+            }
+        });
+
+        const feverPhasesCtx = document.getElementById('feverPhasesChart').getContext('2d');
+        new Chart(feverPhasesCtx, {
+            type: 'line',
+            data: {
+                labels: ['Início', 'Fase 1: Calafrios', 'Fase 2: Platô', 'Fase 3: Sudorese', 'Fim'],
+                datasets: [{
+                    label: 'Temperatura Corporal',
+                    data: [37.0, 39.5, 39.5, 37.5, 37.0],
+                    borderColor: '#FF6B6B',
+                    backgroundColor: 'rgba(255, 107, 107, 0.2)',
+                    fill: true,
+                    tension: 0.4,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 36,
+                        max: 40,
+                        title: {
+                            display: true,
+                            text: 'Temperatura (°C)'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: tooltipCallback.plugins.tooltip
+                }
+            }
+        });
+
+        const benefitsData = {
+            labels: ['Inibe Patógenos', 'Aumenta Eficácia Imune', 'Acelera Reparo Tecidual'].map(wrapLabel),
+            datasets: [{
+                label: 'Nível de Impacto Benéfico',
+                data: [85, 95, 70],
+                backgroundColor: '#4ECDC4',
+                borderRadius: 4,
+            }]
+        };
+
+        const risksData = {
+            labels: ['Aumento do Custo Metabólico', 'Risco de Convulsão (crianças)', 'Desidratação', 'Dano Celular (>41°C)'].map(wrapLabel),
+            datasets: [{
+                label: 'Nível de Risco/Custo',
+                data: [90, 40, 75, 60],
+                backgroundColor: '#FF6B6B',
+                borderRadius: 4,
+            }]
+        };
+
+        const barOptions = {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    max: 100,
+                    ticks: {
+                        display: false
+                    },
+                    grid: {
+                        display: false
+                    }
+                },
+                 y: {
+                    grid: {
+                        display: false
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: tooltipCallback.plugins.tooltip
+            }
+        };
+
+        const benefitsCtx = document.getElementById('benefitsChart').getContext('2d');
+        new Chart(benefitsCtx, { type: 'bar', data: benefitsData, options: barOptions });
+        
+        const risksCtx = document.getElementById('risksChart').getContext('2d');
+        new Chart(risksCtx, { type: 'bar', data: risksData, options: barOptions });
+    </script>
+</body>
+</html>
